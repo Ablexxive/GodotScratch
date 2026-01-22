@@ -1,0 +1,55 @@
+[gd_scene load_steps=9 format=3 uid="uid://bbrsijihdx2pk"]
+
+[ext_resource type="Texture2D" uid="uid://d0so81ys3820n" path="res://graphics/objects/tree1.png" id="1_hae31"]
+[ext_resource type="Script" uid="uid://cicp6chx3alra" path="res://scripts/scale_up.gd" id="2_hw07n"]
+[ext_resource type="Texture2D" uid="uid://y3ndpd5bhsi3" path="res://graphics/objects/tree2.png" id="2_ih5iv"]
+[ext_resource type="Script" uid="uid://bvnhq1nrnsg4n" path="res://scripts/growing_sprite.gd" id="3_q7or0"]
+[ext_resource type="Texture2D" uid="uid://oqgtp468wc6x" path="res://graphics/objects/sign.png" id="4_c8dxm"]
+[ext_resource type="Texture2D" uid="uid://cxutqp0hti8vw" path="res://graphics/objects/bench.png" id="4_k8nlw"]
+[ext_resource type="Texture2D" uid="uid://b778fphjcav0" path="res://graphics/objects/light.png" id="5_hw07n"]
+[ext_resource type="Texture2D" uid="uid://c5iy3tuxd0vaw" path="res://graphics/objects/barrier.png" id="9_tluf0"]
+
+[node name="SpriteGrowth" type="Node2D"]
+
+[node name="ScaleGrowth" type="Node2D" parent="."]
+script = ExtResource("2_hw07n")
+metadata/_custom_type_script = "uid://cicp6chx3alra"
+
+[node name="Sprite2D" type="Sprite2D" parent="ScaleGrowth"]
+texture = ExtResource("9_tluf0")
+
+[node name="GrowingSprite2D" type="Sprite2D" parent="."]
+position = Vector2(303, 194)
+texture = ExtResource("9_tluf0")
+script = ExtResource("3_q7or0")
+metadata/_custom_type_script = "uid://bvnhq1nrnsg4n"
+
+[node name="GrowingSprite2D2" type="Sprite2D" parent="."]
+position = Vector2(543, 168)
+texture = ExtResource("4_k8nlw")
+script = ExtResource("3_q7or0")
+metadata/_custom_type_script = "uid://bvnhq1nrnsg4n"
+
+[node name="GrowingSprite2D3" type="Sprite2D" parent="."]
+position = Vector2(475, 271)
+texture = ExtResource("5_hw07n")
+script = ExtResource("3_q7or0")
+metadata/_custom_type_script = "uid://bvnhq1nrnsg4n"
+
+[node name="GrowingSprite2D4" type="Sprite2D" parent="."]
+position = Vector2(702, 207)
+texture = ExtResource("1_hae31")
+script = ExtResource("3_q7or0")
+metadata/_custom_type_script = "uid://bvnhq1nrnsg4n"
+
+[node name="GrowingSprite2D6" type="Sprite2D" parent="."]
+position = Vector2(612, 169)
+texture = ExtResource("2_ih5iv")
+script = ExtResource("3_q7or0")
+metadata/_custom_type_script = "uid://bvnhq1nrnsg4n"
+
+[node name="GrowingSprite2D5" type="Sprite2D" parent="."]
+position = Vector2(619, 270)
+texture = ExtResource("4_c8dxm")
+script = ExtResource("3_q7or0")
+metadata/_custom_type_script = "uid://bvnhq1nrnsg4n"
