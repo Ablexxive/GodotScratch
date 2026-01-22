@@ -1,0 +1,31 @@
+[gd_scene load_steps=6 format=3 uid="uid://dkeb1146j7hnf"]
+
+[ext_resource type="Texture2D" uid="uid://bbe1sq0pexcek" path="res://assets/Book-trail-cropped.png" id="1_i8imo"]
+[ext_resource type="Texture2D" uid="uid://bryqoane3tde" path="res://assets/kenny/PNG (Transparent)/star_08.png" id="1_w8m5h"]
+
+[sub_resource type="Curve" id="Curve_gplsh"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.069351315), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_4n5qd"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="Gradient" id="Gradient_y2xa6"]
+colors = PackedColorArray(0, 0.7411765, 0, 1, 1, 1, 1, 1)
+
+[node name="Explosion" type="CPUParticles2D"]
+amount = 1
+texture = ExtResource("1_w8m5h")
+lifetime = 0.2
+emission_shape = 1
+emission_sphere_radius = 10.0
+gravity = Vector2(0, 0)
+angle_max = 360.0
+scale_amount_curve = SubResource("Curve_gplsh")
+color = Color(1, 1, 1, 0.9529412)
+color_ramp = SubResource("Gradient_4n5qd")
+color_initial_ramp = SubResource("Gradient_y2xa6")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(18, 64)
+texture = ExtResource("1_i8imo")
