@@ -1,0 +1,234 @@
+[gd_scene load_steps=28 format=3 uid="uid://jolhvsfm1d1o"]
+
+[ext_resource type="Texture2D" uid="uid://vyr0ks75oxum" path="res://graphics/characters/drone.png" id="1_gs6nb"]
+[ext_resource type="Script" uid="uid://cqu8uq7o3bnde" path="res://scenes/entities/drone.gd" id="1_n87ok"]
+[ext_resource type="Shader" uid="uid://75ffqwjbv6pn" path="res://scenes/shaders/drone.tres" id="2_6vf5s"]
+[ext_resource type="Texture2D" uid="uid://bav7n447bnsa5" path="res://graphics/fire/explosion.png" id="3_xcp44"]
+[ext_resource type="Texture2D" uid="uid://dijla4pisrrw8" path="res://graphics/lights/main.png" id="4_0tq5o"]
+[ext_resource type="AudioStream" uid="uid://dtnqyh7corvdx" path="res://audio/explosion.wav" id="6_in55t"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gs6nb"]
+size = Vector2(11, 9)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_in55t"]
+resource_local_to_scene = true
+shader = ExtResource("2_6vf5s")
+shader_parameter/ShaderColor = Color(18.892157, 18.892157, 18.892157, 0)
+shader_parameter/ShaderProgress = 0.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xcp44"]
+atlas = ExtResource("1_gs6nb")
+region = Rect2(0, 0, 32, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_foggq"]
+atlas = ExtResource("1_gs6nb")
+region = Rect2(32, 0, 32, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ubxui"]
+atlas = ExtResource("1_gs6nb")
+region = Rect2(64, 0, 32, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nmfyk"]
+atlas = ExtResource("1_gs6nb")
+region = Rect2(96, 0, 32, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0tq5o"]
+atlas = ExtResource("3_xcp44")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6vf5s"]
+atlas = ExtResource("3_xcp44")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_in55t"]
+atlas = ExtResource("3_xcp44")
+region = Rect2(96, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lvif6"]
+atlas = ExtResource("3_xcp44")
+region = Rect2(144, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h0gm0"]
+atlas = ExtResource("3_xcp44")
+region = Rect2(192, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yxefg"]
+atlas = ExtResource("3_xcp44")
+region = Rect2(240, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_khhpe"]
+atlas = ExtResource("3_xcp44")
+region = Rect2(288, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_87gur"]
+atlas = ExtResource("3_xcp44")
+region = Rect2(336, 0, 48, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_foggq"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xcp44")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_foggq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ubxui")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nmfyk")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0tq5o")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6vf5s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_in55t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lvif6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h0gm0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yxefg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_khhpe")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_87gur")
+}],
+"loop": false,
+"name": &"explode",
+"speed": 20.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_n87ok"]
+radius = 92.00543
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_xcp44"]
+radius = 25.019993
+
+[sub_resource type="Animation" id="Animation_6vf5s"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("EyeLight:energy")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [2.0]
+}
+
+[sub_resource type="Animation" id="Animation_in55t"]
+resource_name = "eye_blink_aggro"
+length = 0.4
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("EyeLight:energy")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [2.0, 0.0]
+}
+
+[sub_resource type="Animation" id="Animation_0tq5o"]
+resource_name = "eye_blink"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("EyeLight:energy")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [2.0, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_in55t"]
+_data = {
+&"RESET": SubResource("Animation_6vf5s"),
+&"eye_blink_aggro": SubResource("Animation_in55t"),
+&"eye_blink_idle": SubResource("Animation_0tq5o")
+}
+
+[node name="Drone" type="CharacterBody2D" groups=["Drones"]]
+collision_layer = 4
+collision_mask = 3
+script = ExtResource("1_n87ok")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-0.5, 0.5)
+shape = SubResource("RectangleShape2D_gs6nb")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+material = SubResource("ShaderMaterial_in55t")
+sprite_frames = SubResource("SpriteFrames_foggq")
+
+[node name="AggroRange" type="Area2D" parent="."]
+visible = false
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AggroRange"]
+show_behind_parent = true
+shape = SubResource("CircleShape2D_n87ok")
+
+[node name="AggroLossTimer" type="Timer" parent="."]
+wait_time = 3.0
+
+[node name="ExplosionRange" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ExplosionRange"]
+visible = false
+shape = SubResource("CircleShape2D_xcp44")
+
+[node name="EyeLight" type="PointLight2D" parent="."]
+position = Vector2(-2.2842717, 1.3654909)
+scale = Vector2(0.040964738, 0.03771594)
+color = Color(0.7910055, 0.25461078, 0.13002935, 1)
+energy = 2.0
+texture = ExtResource("4_0tq5o")
+
+[node name="EyeAnimation" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_in55t")
+}
+autoplay = "eye_blink_idle"
+
+[node name="PointLight2D" type="PointLight2D" parent="."]
+energy = 0.5
+texture = ExtResource("4_0tq5o")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("6_in55t")
+
+[connection signal="animation_finished" from="Sprite" to="." method="_on_sprite_animation_finished"]
+[connection signal="body_entered" from="AggroRange" to="." method="_on_aggro_range_body_entered"]
+[connection signal="body_exited" from="AggroRange" to="." method="_on_aggro_range_body_exited"]
+[connection signal="timeout" from="AggroLossTimer" to="." method="_on_aggro_loss_timer_timeout"]
+[connection signal="body_entered" from="ExplosionRange" to="." method="_on_explosion_range_body_entered"]
